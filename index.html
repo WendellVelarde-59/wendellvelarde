@@ -76,6 +76,25 @@ footer{text-align:center;padding:120px 20px 50px}
   <meta property="og:url" content="https://wendellvelarde-59.github.io/wendellvelarde/">
   <meta property="og:image" content="https://wendellvelarde-59.github.io/wendellvelarde/photo.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <style id="max-style">
+    @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+    html.lenis,html.lenis body{height:auto}
+    html.lenis{scroll-behavior:auto!important}
+    h1,h2,h3{text-wrap:balance}
+    ::selection{background:#d9b56d;color:#000}
+    html{scrollbar-color:#d9b56d #0a0a0a;scrollbar-width:thin}
+    nav{backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
+    .card,.frame{border:1px solid transparent!important;background:linear-gradient(#0c0c0c,#0c0c0c) padding-box,conic-gradient(from var(--a),#ffffff22 60%,#d9b56d 80%,#ffffff22) border-box!important}
+    .card:hover,.frame:hover{animation:spin 3.5s linear infinite}
+    @keyframes spin{to{--a:360deg}}
+    .mq{overflow:hidden;white-space:nowrap;border-block:1px solid #ffffff22;padding:14px 0;margin:40px 0;font:600 .8rem sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#d9b56d;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .mq span{display:inline-block;animation:mq 38s linear infinite}
+    @keyframes mq{to{transform:translateX(-50%)}}
+    .cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #d9b56d;border-radius:50%;pointer-events:none;z-index:1001;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s}
+    .cur.big{width:68px;height:68px;margin:-34px 0 0 -34px;background:#ffffff22}
+    @media(prefers-reduced-motion:reduce){.mq span{animation:none}.card:hover,.frame:hover{animation:none}}
+    @media(hover:none){.cur{display:none}}
+  </style>
 </head>
 <body>
 <nav><b>WV</b><a class="hide" href="#services">Services</a><a class="hide" href="#tools">Tools</a><a class="hide" href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="pill" href="resume.html">Resume</a></nav>
@@ -262,8 +281,67 @@ footer{text-align:center;padding:120px 20px 50px}
     }
   } catch (e) { console.warn("3D background skipped", e); }
   </script>
+  <script id="max-lenis" src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+  <script id="max-script">
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+    // skills ticker under the hero
+    const hero = document.querySelector(".hero");
+    if (hero) {
+      const words = ["Front-end", "Web design", "Graphic design", "UI/UX", "Photography", "Cloud support"];
+      const mq = document.createElement("div"); mq.className = "mq"; mq.setAttribute("aria-hidden", "true");
+      mq.innerHTML = "<span>" + (words.join("  \u2726  ") + "  \u2726  ").repeat(14) + "</span>";
+      hero.after(mq);
+    }
+    if (reduce) return;
+
+    // smooth scrolling synced with GSAP
+    if (window.Lenis) {
+      const lenis = new Lenis({ lerp: .09 });
+      if (window.ScrollTrigger && window.gsap) {
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(t => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+      }
+      document.addEventListener("click", e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute("href").length < 2) return;
+        const t = document.querySelector(a.getAttribute("href"));
+        if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -70 }); }
+      });
+    }
+
+    if (!fine) return;
+
+    // cursor ring
+    const c = document.createElement("div"); c.className = "cur"; document.body.append(c);
+    let x = 0, y = 0, cx = 0, cy = 0;
+    addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; });
+    (function tick() { cx += (x - cx) * .18; cy += (y - cy) * .18; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(tick); })();
+    document.addEventListener("pointerover", e => c.classList.toggle("big", !!e.target.closest("a,button,summary,.frame,.tool")));
+
+    // letter scramble on menu links
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    document.querySelectorAll("nav a").forEach(a => {
+      if (a.children.length) return;
+      const orig = a.textContent; let timer;
+      a.addEventListener("pointerenter", () => {
+        let f = 0; clearInterval(timer);
+        timer = setInterval(() => {
+          a.textContent = [...orig].map((ch, i) => i < f / 2 ? ch : chars[Math.floor(Math.random() * 26)]).join("");
+          if (++f > orig.length * 2) { clearInterval(timer); a.textContent = orig; }
+        }, 30);
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
+
 
 
 
