@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wendell D. Velarde | Software Engineer and Creative</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#f5f5f5;--box:#fff;--text:#2d3748;--light:#718096;--accent:#64748b;--dark:#475569;--border:#e2e8f0}
+@media screen{[data-theme="dark"]{--bg:#0f172a;--box:#1e293b;--text:#e2e8f0;--light:#94a3b8;--accent:#94a3b8;--dark:#334155;--border:#334155}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55;color:var(--text);background:var(--bg);padding:2rem 1rem}
+a{color:inherit}
+.box{max-width:980px;margin:auto;background:var(--box);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.12);overflow:hidden;position:relative}
+header{background:linear-gradient(to right,#64748b,var(--dark));color:#fff;text-align:center;padding:3.5rem 2rem 2.5rem}
+header img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:2.6rem}
+.tools{position:absolute;top:1rem;right:1rem;display:flex;flex-direction:column;gap:.5rem}
+button{font:600 .9rem 'Segoe UI',sans-serif;background:rgba(255,255,255,.25);color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;cursor:pointer}
+.content{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;padding:2.5rem}
+h2{font-size:1.45rem;color:var(--accent);margin:1.5rem 0 .8rem;border-bottom:3px solid var(--border);padding-bottom:.3rem}
+.content>*>h2:first-child{margin-top:0}
+.info{margin-bottom:.6rem;overflow-wrap:anywhere}
+i{color:var(--accent);width:1.6rem}
+button i{color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tags span{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:.3rem .8rem;font-size:.9rem}
+.job{margin-bottom:1rem}
+.date{color:var(--light);font-size:.9rem}
+@media screen and (max-width:800px){.content{grid-template-columns:1fr;padding:1.5rem}header{padding-top:7rem}}
+@page{size:A4;margin:8mm}
+@media print{html{font-size:10px}body{background:#fff;padding:0}.box{box-shadow:none}.tools{display:none}header{padding:1.5rem}header img{width:100px;height:100px}.content{grid-template-columns:220px 1fr;gap:1.5rem;padding:1.5rem}}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="tools">
+<button onclick="window.print()"><i class="fas fa-download"></i>Download PDF</button>
+<button id="theme"><i class="fas fa-moon"></i>Theme</button>
+</div>
+<header>
+<img src="photo.jpg" alt="Wendell D. Velarde">
+<h1>WENDELL D. VELARDE</h1>
+<p>Associate Software Engineer &bull; Freelance Designer &bull; Photographer</p>
+</header>
+<div class="content">
+<aside>
+<h2>Contact</h2>
+<div class="info"><i class="fas fa-map-marker-alt"></i>San Miguel, Bulacan 3011</div>
+<div class="info"><i class="fas fa-envelope"></i><a href="mailto:wendellvelarde.it@gmail.com">wendellvelarde.it@gmail.com</a></div>
+<div class="info"><i class="fas fa-phone"></i>+63 938 747 5220</div>
+<div class="info"><i class="fas fa-link"></i><a href="https://www.linkedin.com/in/wendell-velarde/">LinkedIn</a> &bull; <a href="https://github.com/WendellVelarde-59">GitHub</a></div>
+<h2>Skills</h2>
+<div class="tags"><span>Troubleshooting</span><span>Network Setup</span><span>System Admin</span><span>Backup &amp; Recovery</span><span>Web Development</span><span>SQL</span><span>UI/UX Design</span><span>Graphic Design</span><span>Photography</span><span>Basic Video Editing</span><span>Power Automate</span><span>Excel</span><span>AutoCAD</span></div>
+<h2>Courses &amp; Badges</h2>
+<p class="info"><b>Google Cloud:</b> Certified Partner Specialist, Gemini Enterprise Agent Development</p>
+<p class="info"><b>Microsoft Learn:</b> Power Automate</p>
+<p class="info"><b>Skillsoft:</b> DevOps, Docker, Kubernetes, Terraform</p>
+<p class="info"><b>SAP:</b> Experiencing SAP AI</p>
+</aside>
+<main>
+<h2>Summary</h2>
+<p>Associate Software Engineer in application and cloud support at Accenture, with hands-on networking and front-end experience plus design and photography skills. Completed 2026 training in Power Automate, DevOps tools and Gemini agent development.</p>
+<h2>Experience</h2>
+<div class="job"><b>Associate Software Engineer</b><div>Accenture &bull; App/Cloud Support Associate</div><div class="date">Aug 2026 - Present &bull; Taguig, Hybrid</div></div>
+<div class="job"><b>Administrative Operations Associate</b><div>RFM Corporation</div><div class="date">Dec 2026 &bull; Pasig, On-site</div></div>
+<div class="job"><b>Freelance Designer and Photographer</b><div>Design, photography and basic video editing</div></div>
+<div class="job"><b>IT Infrastructure and Web Development Intern</b><div>Panrama Technologies</div><div class="date">Feb 2025 - May 2025</div><div>Set up systems, installed networks and structured cabling, troubleshot issues and developed front ends for client websites</div></div>
+<h2>Projects</h2>
+<p><a href="https://wendellvelarde-59.github.io/ephemeralvision/"><b>EphemeralVision</b></a>: website for a creative studio offering photography, graphic design and web services</p>
+<p><a href="https://wendellvelarde-59.github.io/sherwinvelarde-photography/"><b>Sherwin Velarde Photography</b></a>: photography website with service packages and a booking request section</p>
+<p><a href="https://momocartfranchise.com/"><b>Momo Cart</b></a>: front-end development of the franchise website</p>
+<p><b>Pita Roo Shawarma</b>: front-end development, graphics and data entry</p>
+<h2>Education</h2>
+<b>BS Information Technology</b>
+<div class="date">Bulacan Agricultural State College &bull; 2021 - 2025</div>
+</main>
+</div>
+</div>
+<script>
+const root=document.documentElement;
+let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+try{theme=localStorage.getItem('theme')||theme}catch(e){}
+root.dataset.theme=theme;
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>
+
+
