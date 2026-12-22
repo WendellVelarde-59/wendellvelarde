@@ -53,9 +53,25 @@ footer{text-align:center;padding:120px 20px 50px}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section{transition:none}.ux-hide{opacity:1;transform:none}}
     @media print{iframe,.ux-progress,.ux-top{display:none!important}.ux-hide{opacity:1!important;transform:none!important}}
   </style>
+  <style id="anim-style">
+    .curtain{position:fixed;inset:0;z-index:1000;background:#000;display:grid;place-items:center;color:var(--accent,#d9b56d);font:600 1.2rem sans-serif;letter-spacing:.5em;transition:transform .9s cubic-bezier(.77,0,.18,1) .5s}
+    .curtain.go{transform:translateY(-100%)}
+    .w{display:inline-block;white-space:nowrap}
+    .ch{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-80deg);transform-origin:bottom;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 35ms)}
+    .split.in .ch{opacity:1;transform:none}
+    .spot{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(380px circle at var(--mx,-400px) var(--my,-400px),#d9b56d1f,transparent 70%)}
+    .frame{transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s;position:relative;overflow:hidden}
+    .frame iframe{pointer-events:none}
+    .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),#ffffff26,transparent 60%);opacity:0;transition:opacity .3s}
+    .frame:hover{box-shadow:0 24px 60px #000a}
+    .frame:hover::after{opacity:1}
+    .mag{display:inline-block;transition:transform .25s ease-out}
+    @media(prefers-reduced-motion:reduce){.curtain{display:none}.ch{opacity:1;transform:none;transition:none}.spot{display:none}}
+    @media(hover:none){.spot{display:none}}
+  </style>
 </head>
 <body>
-<nav><b>WV</b><a class="hide" href="#services">Services</a><a class="hide" href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="pill" href="resume.html">Resume</a></nav>
+<nav><b>WV</b><a class="hide" href="#services">Services</a><a class="hide" href="#tools">Tools</a><a class="hide" href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="pill" href="resume.html">Resume</a></nav>
 <section class="hero">
 <svg class="ribbon" viewBox="0 0 1200 700" preserveAspectRatio="none"><defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#55555c"/><stop offset=".55" stop-color="#111"/><stop offset=".8" stop-color="#37373d"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#c)" d="M0 520C300 620 500 80 820 130s250 250 380 60v130C1050 520 960 300 780 290S420 800 0 660Z"/></svg>
 <span class="pill tag">Creative Designer</span>
@@ -75,7 +91,8 @@ footer{text-align:center;padding:120px 20px 50px}
 <div class="four"><div class="card"><h3>1. Brief</h3>We agree on the goal and audience.</div><div class="card"><h3>2. Design</h3>Layouts and visuals take shape.</div><div class="card"><h3>3. Build</h3>The approved design becomes real.</div><div class="card"><h3>4. Deliver</h3>Final files and handover.</div></div></section>
 <section id="services"><span class="pill tag">Services</span><h2>What <span>we do</span></h2>
 <div class="two"><div class="card"><h3>Design and photo</h3>Graphic design, UI/UX, photography and basic video editing.</div><div class="card"><h3>Web and IT</h3>Front-end websites, networking and troubleshooting.</div></div>
-<div class="tags"><span class="pill">Photoshop</span><span class="pill">Python</span><span class="pill">React</span><span class="pill">PHP</span><span class="pill">JavaScript</span><span class="pill">HTML and CSS</span><span class="pill">SQL</span></div></section>
+</section>
+<section id="tools"><span class="pill tag">Tools</span><h2>Tools <span>I use</span></h2><div style="margin-top:26px"><h3 style="margin:0 0 12px;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;color:#fff">Web</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px"><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="44" height="44" style="display:block;"><span>HTML</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="44" height="44" style="display:block;"><span>CSS</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="44" height="44" style="display:block;"><span>JavaScript</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="44" height="44" style="display:block;"><span>PHP</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="44" height="44" style="display:block;"><span>Python</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="44" height="44" style="display:block;"><span>React</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="44" height="44" style="display:block;"><span>MySQL</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><span style="width:44px;height:44px;border-radius:8px;background:#fb7a24;color:#fff;font:700 24px/44px sans-serif;text-align:center;display:block">X</span><span>XAMPP</span></div></div></div><div style="margin-top:26px"><h3 style="margin:0 0 12px;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;color:#fff">Workflow</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px"><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="" width="44" height="44" style="display:block;"><span>VS Code</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="44" height="44" style="display:block;"><span>Git</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" width="44" height="44" style="display:block;filter:invert(1);"><span>GitHub</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/powershell/powershell-original.svg" alt="" width="44" height="44" style="display:block;"><span>PowerShell</span></div></div></div><div style="margin-top:26px"><h3 style="margin:0 0 12px;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;color:#fff">Design</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px"><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" width="44" height="44" style="display:block;"><span>Photoshop</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><span style="width:44px;height:44px;border-radius:8px;background:#fb7a24;color:#fff;font:700 24px/44px sans-serif;text-align:center;display:block">I</span><span>Illustrator</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" width="44" height="44" style="display:block;"><span>Figma</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/canva/canva-original.svg" alt="" width="44" height="44" style="display:block;"><span>Canva</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><span style="width:44px;height:44px;border-radius:10px;background:#000;border:2px solid #fff;color:#fff;font:700 24px/40px sans-serif;text-align:center;display:block">C</span><span>CapCut</span></div></div></div><div style="margin-top:26px"><h3 style="margin:0 0 12px;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;color:#fff">Cloud and DevOps (learning)</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px"><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="" width="44" height="44" style="display:block;"><span>Google Cloud</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="44" height="44" style="display:block;"><span>Docker</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-original.svg" alt="" width="44" height="44" style="display:block;"><span>Kubernetes</span></div><div class="tool" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #ffffff33;border-radius:14px;background:#ffffff0d;color:#fff;font-size:.85rem"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" alt="" width="44" height="44" style="display:block;"><span>Terraform</span></div></div></div></section>
 <section><span class="pill tag">Certificates</span><h2><span>Always</span> learning</h2>
 <div class="two"><div><div class="card"><div class="num">35</div>courses and badges in cloud, AI and automation</div></div>
 <div><details><summary>Google Cloud (7)</summary>Gemini Enterprise Agent Development (Certified Partner Specialist), Antigravity, Gemini agents, Model Armor, agent governance, ADK deployment and evaluation.</details><details><summary>Microsoft Learn (13)</summary>Power Automate and Power Automate Desktop: flows, approvals, variables, error handling, recording and Excel automation.</details><details><summary>Skillsoft (14)</summary>DevOps, Terraform, Docker, Kubernetes, Jenkins, SRE, Azure Databricks, Redshift, MLOps, GitHub Copilot and AI.</details><details><summary>SAP (1)</summary>Experiencing SAP AI.</details></div></div></section>
@@ -101,8 +118,78 @@ footer{text-align:center;padding:120px 20px 50px}
     secs.forEach(s => spy.observe(s));
   })();
   </script>
+  <script id="anim-script">
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+    // curtain
+    const c = document.createElement("div"); c.className = "curtain"; c.textContent = "WENDELL VELARDE";
+    document.body.append(c);
+    setTimeout(() => c.classList.add("go"), 200);
+    setTimeout(() => c.remove(), 1900);
+
+    // letter-by-letter headings
+    const split = el => {
+      el.setAttribute("aria-label", el.textContent.trim());
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+      let i = 0;
+      nodes.forEach(n => {
+        if (!n.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(" "); return; }
+          const w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden", "true");
+          [...part].forEach(ch => { const s = document.createElement("span"); s.className = "ch"; s.style.setProperty("--i", i++); s.textContent = ch; w.append(s); });
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+      el.classList.add("split");
+    };
+    const heads = [...document.querySelectorAll("h1, h2")];
+    heads.forEach(split);
+    const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .3 });
+    heads.forEach((h, i) => setTimeout(() => io.observe(h), i === 0 ? 900 : 0));
+
+    if (!fine) return;
+
+    // cursor spotlight
+    const s = document.createElement("div"); s.className = "spot"; document.body.append(s);
+    addEventListener("pointermove", e => { s.style.setProperty("--mx", e.clientX + "px"); s.style.setProperty("--my", e.clientY + "px"); });
+
+    // 3D tilt and shine
+    document.querySelectorAll(".frame").forEach(f => {
+      f.addEventListener("pointermove", e => {
+        const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        f.style.transform = `perspective(800px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg) scale(1.02)`;
+        f.style.setProperty("--gx", x * 100 + "%"); f.style.setProperty("--gy", y * 100 + "%");
+      });
+      f.addEventListener("pointerleave", () => f.style.transform = "");
+    });
+
+    // magnetic links
+    document.querySelectorAll("nav a, .pill").forEach(m => {
+      m.classList.add("mag");
+      m.addEventListener("pointermove", e => {
+        const r = m.getBoundingClientRect();
+        m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      });
+      m.addEventListener("pointerleave", () => m.style.transform = "");
+    });
+  })();
+  </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 
