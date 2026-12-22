@@ -39,6 +39,20 @@ summary{cursor:pointer;color:#f5f5f5}
 footer{text-align:center;padding:120px 20px 50px}
 @media(max-width:700px){.frames,.two{grid-template-columns:1fr}nav .hide{display:none}}
 </style>
+  <meta name="description" content="Wendell Velarde: front-end developer and designer. Websites, graphics and projects.">
+  <meta name="theme-color" content="#000000">
+  <style id="ux-style">
+    html{scroll-behavior:smooth}
+    :focus-visible{outline:2px solid var(--accent,#d9b56d);outline-offset:3px}
+    .ux-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:var(--accent,#d9b56d)}
+    .ux-top{position:fixed;right:16px;bottom:16px;z-index:998;width:44px;height:44px;display:grid;place-items:center;border:1px solid currentColor;background:#000c;color:#fff;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s}
+    .ux-top.on{opacity:1;pointer-events:auto}
+    .ux-hide{opacity:0;transform:translateY(24px)}
+    section{transition:opacity .6s,transform .6s}
+    a.is-active{text-decoration:underline;text-underline-offset:6px}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section{transition:none}.ux-hide{opacity:1;transform:none}}
+    @media print{iframe,.ux-progress,.ux-top{display:none!important}.ux-hide{opacity:1!important;transform:none!important}}
+  </style>
 </head>
 <body>
 <nav><b>WV</b><a class="hide" href="#services">Services</a><a class="hide" href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="pill" href="resume.html">Resume</a></nav>
@@ -68,7 +82,27 @@ footer{text-align:center;padding:120px 20px 50px}
 <section><span class="pill tag">FAQ</span><h2>Question <span>&amp; Answer</span></h2>
 <details><summary>What can you help with?</summary>Graphic design, photography, basic video editing and websites.</details><details><summary>Where are you based?</summary>San Miguel, Bulacan, Philippines.</details><details><summary>How do I reach you?</summary>Email wendellvelarde.it@gmail.com.</details></section>
 <footer id="contact"><h2>Let&rsquo;s <span>work together</span></h2><a class="pill solid" href="mailto:wendellvelarde.it@gmail.com">Contact now</a><p style="margin-top:24px"><a href="https://www.linkedin.com/in/wendell-velarde/" target="_blank" rel="noopener">LinkedIn</a> &bull; <a href="https://github.com/WendellVelarde-59" target="_blank" rel="noopener">GitHub</a></p></footer>
+  <script id="ux-script">
+  (() => {
+    document.body.insertAdjacentHTML("beforeend", '<div class="ux-progress"></div><a href="#" class="ux-top" aria-label="Back to top">&uarr;</a>');
+    const bar = document.querySelector(".ux-progress"), top = document.querySelector(".ux-top");
+    addEventListener("scroll", () => {
+      bar.style.width = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100 + "%";
+      top.classList.toggle("on", scrollY > 600);
+    }, { passive: true });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const secs = [...document.querySelectorAll("section[id]")];
+    const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("ux-hide"); io.unobserve(e.target); } }), { threshold: .08 });
+    secs.forEach((s, i) => { if (i) { s.classList.add("ux-hide"); io.observe(s); } });
+    const links = [...document.querySelectorAll('a[href^="#"]')].filter(a => a.getAttribute("href").length > 1);
+    const spy = new IntersectionObserver(l => l.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    secs.forEach(s => spy.observe(s));
+  })();
+  </script>
 </body>
 </html>
+
 
 
