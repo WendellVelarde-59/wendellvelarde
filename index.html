@@ -1,323 +1,134 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Wendell D. Velarde | IT Professional</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wendell D. Velarde | IT Support Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #f5f5f5;
-      --container: #ffffff;
-      --text: #2d3748;
-      --text-light:#718096;
-      --accent: #64748b;
-      --accent-dark:#475569;
-      --border: #e2e8f0;
-      --shadow: rgba(0,0,0,0.06);
-    }
-    [data-theme="dark"] {
-      --bg: #0f172a;
-      --container: #1e293b;
-      --text: #e2e8f0;
-      --text-light:#94a3b8;
-      --accent: #94a3b8;
-      --accent-dark:#cbd5e1;
-      --border: #334155;
-      --shadow: rgba(0,0,0,0.5);
-    }
+    :root { --paper:#fff; --desk:#e9ecea; --ink:#17211d; --muted:#56635d; --accent:#14573f; --line:#cfd8d3; }
+    :root[data-theme="dark"] { --paper:#17201c; --desk:#0e1411; --ink:#e6ede9; --muted:#9daca4; --accent:#7fcfac; --line:#33423b; }
     * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      line-height: 1.65;
-      color: var(--text);
-      background: var(--bg);
-      min-height: 100vh;
-      padding: 40px 20px 60px;
-      transition: background 0.4s, color 0.4s;
+    body { font:16px/1.55 "IBM Plex Sans", system-ui, sans-serif; background:var(--desk); color:var(--ink); padding:24px 12px; }
+    main { max-width:800px; margin:0 auto; background:var(--paper); padding:48px 56px; }
+    a { color:var(--accent); }
+    header { display:flex; justify-content:space-between; gap:24px; align-items:center; padding-bottom:24px; border-bottom:3px solid var(--accent); }
+    h1 { font-size:2.2rem; line-height:1.15; }
+    .role { font-size:1.15rem; font-weight:600; color:var(--accent); margin:4px 0 10px; }
+    address { font-style:normal; color:var(--muted); font-size:.92rem; }
+    header img { width:112px; height:112px; border-radius:8px; object-fit:cover; }
+    section { display:grid; grid-template-columns:140px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--line); }
+    section:last-child { border-bottom:0; }
+    h2 { font-size:1rem; color:var(--accent); }
+    h3 { font-size:1rem; }
+    .meta { color:var(--muted); font-size:.92rem; }
+    ul { padding-left:18px; margin-top:6px; }
+    .item + .item { margin-top:14px; }
+    .tools { max-width:800px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+    button { font:inherit; font-size:.9rem; padding:8px 14px; border:1px solid var(--accent); border-radius:6px; background:var(--paper); color:var(--accent); cursor:pointer; }
+    @media screen and (max-width:640px) {
+      main { padding:28px 20px; }
+      header { flex-direction:column-reverse; align-items:flex-start; }
+      section { grid-template-columns:1fr; gap:8px; }
     }
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      background: var(--container);
-      border-radius: 16px;
-      box-shadow: 0 10px 40px var(--shadow);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      position: relative;
-    }
-    header {
-      background: linear-gradient(to right, var(--accent), var(--accent-dark));
-      color: white;
-      padding: 90px 40px 70px;
-      text-align: center;
-      position: relative;
-    }
-    header::before {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 60%);
-      pointer-events: none;
-    }
-    .profile-pic {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      border: 6px solid rgba(255,255,255,0.25);
-      object-fit: cover;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    }
-    h1 { font-size: 2.8rem; margin-bottom: 10px; letter-spacing: -0.5px; }
-    .tagline { font-size: 1.25rem; opacity: 0.92; max-width: 580px; margin: 0 auto; }
-    .top-controls {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      display: flex;
-      gap: 12px;
-      z-index: 10;
-    }
-    .btn {
-      background: rgba(255,255,255,0.25);
-      color: white;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-      backdrop-filter: blur(4px);
-    }
-    .btn:hover { background: rgba(255,255,255,0.4); transform: translateY(-1px); }
-    .btn i { font-size: 1.1rem; }
-    [data-theme="dark"] .btn { background: rgba(30,41,59,0.5); }
-    [data-theme="dark"] .btn:hover { background: rgba(30,41,59,0.7); }
-    .content {
-      padding: 50px 40px 60px;
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 50px;
-    }
-    aside, section { background: transparent; }
-    h2 {
-      color: var(--accent);
-      font-size: 1.75rem;
-      margin-bottom: 20px;
-      position: relative;
-      padding-bottom: 10px;
-    }
-    h2::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 60px;
-      height: 3px;
-      background: var(--accent);
-      border-radius: 1px;
-    }
-    .contact-item { margin-bottom: 18px; font-size: 1.05rem; }
-    .contact-item i { color: var(--accent); margin-right: 12px; width: 22px; text-align: center; }
-    .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill-tag {
-      background: var(--bg);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      transition: all 0.25s;
-    }
-    .skill-tag:hover { background: var(--accent); color: white; transform: translateY(-1px); }
-    .experience-item, .education-item { margin-bottom: 28px; }
-    .job-title { font-weight: 700; margin-bottom: 4px; }
-    .company { color: var(--accent); font-weight: 600; }
-    .date { color: var(--text-light); font-size: 0.95rem; font-style: italic; }
-    ul { padding-left: 20px; margin: 10px 0; list-style-type: square; }
-    .reference-item {
-      margin-bottom: 20px;
-      font-size: 1.02rem;
-    }
-    .reference-name {
-      font-weight: 700;
-      color: var(--text);
-    }
-    .reference-title {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .reference-contact {
-      color: var(--text-light);
-      font-size: 0.97rem;
-    }
+    @page { size:A4; margin:12mm; }
     @media print {
-      body {
-        background: white !important;
-        padding: 0 !important;
-      }
-      .container {
-        box-shadow: none !important;
-        border: none !important;
-        border-radius: 0 !important;
-        max-width: 100%;
-        margin: 0;
-      }
-      header {
-        background: #e2e8f0 !important;
-        color: #1e293b !important;
-        padding: 60px 30px 40px !important;
-      }
-      header::before { display: none; }
-      .top-controls, .theme-toggle { display: none !important; }
-      .content {
-        grid-template-columns: 280px 1fr;
-        gap: 40px;
-        padding: 40px 30px !important;
-      }
-      h1 { font-size: 2.4rem; color: #1e293b !important; }
-      h2 { color: #475569 !important; }
-      .skill-tag { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
-      .profile-pic { border-color: #cbd5e1 !important; box-shadow: none !important; }
-      a { color: #475569 !important; text-decoration: underline; }
-      :root {
-        --text: #1e293b !important;
-        --text-light: #475569 !important;
-        --accent: #475569 !important;
-      }
-    }
-    @media (max-width: 880px) {
-      body { padding: 30px 15px; }
-      .container { border-radius: 12px; }
-      .content { grid-template-columns: 1fr; gap: 40px; padding: 40px 30px; }
-      header { padding: 70px 30px 50px; }
-      h1 { font-size: 2.4rem; }
-      .top-controls { top: 16px; right: 16px; flex-direction: column; gap: 10px; }
+      :root, :root[data-theme="dark"] { --paper:#fff; --desk:#fff; --ink:#17211d; --muted:#56635d; --accent:#14573f; --line:#cfd8d3; }
+      body { padding:0; font-size:10.5pt; line-height:1.4; }
+      main { max-width:none; padding:0; }
+      .tools { display:none; }
+      section { padding:12px 0; }
+      .item { break-inside:avoid; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-controls">
-      <button class="btn" onclick="window.print()">
-        <i class="fas fa-download"></i> Download PDF
-      </button>
-      <button class="btn" onclick="toggleTheme()">
-        <i class="fas fa-moon"></i> Theme
-      </button>
-    </div>
-    <header>
-      <img src="photo.jpg" alt="Wendell D. Velarde" class="profile-pic">
-      <h1>WENDELL D. VELARDE</h1>
-      <p class="tagline">IT Support Specialist • Web Developer • UI/UX Enthusiast</p>
-    </header>
-    <div class="content">
-      <aside>
-        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> San Miguel, Bulacan, Philippines, 3011</div>
-        <div class="contact-item"><i class="fas fa-envelope"></i> wendellvelarde.it@gmail.com</div>
-        <div class="contact-item"><i class="fas fa-phone"></i> +63 938 747 5220</div>
-
-        <h2>Skills</h2>
-        <div class="skills-list">
-          <span class="skill-tag">Hardware & Software Troubleshooting</span>
-          <span class="skill-tag">Network Setup & Maintenance</span>
-          <span class="skill-tag">System Admin & User Management</span>
-          <span class="skill-tag">Data Backup & Recovery</span>
-          <span class="skill-tag">Web Development</span>
-          <span class="skill-tag">UI/UX Design</span>
-          <span class="skill-tag">Database & SQL</span>
-          <span class="skill-tag">Graphic Design</span>
-        </div>
-
-        <h2>Certifications</h2>
-        <ul>
-          <li>IT Internship – Panrama Technologies</li>
-          <li>Technical Workshop – AMAXPH × Hikvision</li>
-          <li>Understanding Intellectual Property (2024)</li>
-          <li>Momo Cart Website Project Turnover (2025)</li>
-        </ul>
-
-        <h2>Character References</h2>
-        <div class="reference-item">
-          <div class="reference-name">Mr. Arnel Adriano</div>
-          <div class="reference-title">IT Instructor</div>
-          <div class="reference-contact">Bulacan Agricultural State College</div>
-          <div class="reference-contact">0919 743 7964</div>
-          <div class="reference-contact">arnelsadriano0112@gmail.com</div>
-        </div>
-        <div class="reference-item">
-          <div class="reference-name">Ms. Russel Amira H. Blacania</div>
-          <div class="reference-title">IT Instructor</div>
-          <div class="reference-contact">Bulacan Agricultural State College</div>
-          <div class="reference-contact">0994 932 7516</div>
-          <div class="reference-contact">russel.amira09@gmail.com</div>
-        </div>
-        <div class="reference-item">
-          <div class="reference-name">Florentino Sillarez Casuco Jr.</div>
-          <div class="reference-title">IT Instructor</div>
-          <div class="reference-contact">Bulacan Agricultural State College</div>
-          <div class="reference-contact">0936 177 3281</div>
-          <div class="reference-contact">fscjr1021@gmail.com</div>
-        </div>
-      </aside>
-
-      <main>
-        <section>
-          <h2>Professional Summary</h2>
-          <p>To obtain a position where I can apply my skills, gain experience, and continuously develop professionally while contributing to the growth and success of the organization through dedication, hard work, and effective problem-solving.</p>
-        </section>
-
-        <section>
-          <h2>Experience</h2>
-          <div class="experience-item">
-            <div class="job-title">IT Support (Internship)</div>
-            <div><span class="company">Panrama Technologies Enterprises</span> • Feb 2025 – May 2025 • Baliwag, Bulacan</div>
-            <ul>
-              <li>System setups, network installations, troubleshooting, structured cabling</li>
-              <li>Front-end development for momo-cart.com and Pita Roo Shawarma (graphics, data entry, management)</li>
-            </ul>
-          </div>
-        </section>
-
-        <section>
-          <h2>Education</h2>
-          <div class="education-item">
-            <div class="job-title">BS Information Technology</div>
-            <div><span class="company">Bulacan Agricultural State College</span> • 2021 – 2025 • San Ildefonso, Bulacan</div>
-          </div>
-          <div class="education-item">
-            <div class="job-title">SHS – ICT Strand</div>
-            <div><span class="company">San Miguel National High School</span> • 2019 – 2021 • San Miguel, Bulacan</div>
-          </div>
-          <div class="education-item">
-            <div class="job-title">Junior High School</div>
-            <div><span class="company">San Miguel National High School</span> • 2016 – 2019 • San Miguel, Bulacan</div>
-          </div>
-        </section>
-      </main>
-    </div>
+  <div class="tools">
+    <button type="button" onclick="window.print()">Save as PDF</button>
+    <button type="button" id="theme">Switch theme</button>
   </div>
-
+  <main>
+    <header>
+      <div>
+        <h1>Wendell D. Velarde</h1>
+        <p class="role">IT Support Specialist</p>
+        <address>
+          San Miguel, Bulacan, Philippines 3011<br>
+          <a href="mailto:wendellvelarde.it@gmail.com">wendellvelarde.it@gmail.com</a><br>
+          <a href="tel:+639387475220">+63 938 747 5220</a>
+        </address>
+      </div>
+      <img src="photo.jpg" alt="Wendell D. Velarde">
+    </header>
+    <section>
+      <h2>Summary</h2>
+      <p>BS Information Technology graduate with internship experience in system setup, network installation, structured cabling and troubleshooting, plus front-end web development.</p>
+    </section>
+    <section>
+      <h2>Experience</h2>
+      <div class="item">
+        <h3>IT Support Intern</h3>
+        <p class="meta">Panrama Technologies Enterprises, Baliwag, Bulacan<br>February to May 2025</p>
+        <ul>
+          <li>Set up computer systems and installed networks, including structured cabling</li>
+          <li>Troubleshot technical problems</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Projects</h2>
+      <div>
+        <div class="item">
+          <h3><a href="https://momo-cart.com">Momo Cart</a></h3>
+          <p>Front-end development for the website, turned over in 2025.</p>
+        </div>
+        <div class="item">
+          <h3>Pita Roo Shawarma</h3>
+          <p>Front-end development, graphics, data entry and management.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <div>
+        <p><strong>IT support:</strong> hardware and software troubleshooting, network setup and maintenance, system administration, user management, data backup and recovery</p>
+        <p><strong>Web and design:</strong> web development, database and SQL, UI/UX design, graphic design</p>
+      </div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div>
+        <div class="item">
+          <h3>BS Information Technology</h3>
+          <p class="meta">Bulacan Agricultural State College, 2021 to 2025</p>
+        </div>
+        <div class="item">
+          <h3>Senior High School, ICT Strand</h3>
+          <p class="meta">San Miguel National High School, 2019 to 2021</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Training</h2>
+      <ul>
+        <li>Technical Workshop, AMAXPH &times; Hikvision</li>
+        <li>Understanding Intellectual Property (2024)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>References</h2>
+      <p>Available on request.</p>
+    </section>
+  </main>
   <script>
-    function toggleTheme() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-theme') || 'light';
-      const next = current === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-    }
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
+    const root = document.documentElement;
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { theme = localStorage.getItem('theme') || theme; } catch (e) {}
+    root.dataset.theme = theme;
+    document.getElementById('theme').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
   </script>
 </body>
 </html>
-
