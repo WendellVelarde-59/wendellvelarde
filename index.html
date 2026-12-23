@@ -95,6 +95,22 @@ footer{text-align:center;padding:120px 20px 50px}
     @media(prefers-reduced-motion:reduce){.mq span{animation:none}.card:hover,.frame:hover{animation:none}}
     @media(hover:none){.cur{display:none}}
   </style>
+  <style id="mobile2">
+    @media (max-width:700px){
+      html,body{overflow-x:clip}
+      img,video,svg{max-width:100%;height:auto}
+      h1,h2,h3{overflow-wrap:anywhere;text-wrap:balance}
+      p,li,span{overflow-wrap:break-word}
+      .pill,button,summary,a.frame{min-height:44px}
+      canvas{display:none}
+      .mq{margin:24px 0}
+      footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+      .ux-top{bottom:calc(16px + env(safe-area-inset-bottom))}
+    }
+    @media (max-width:420px){
+      .tool-grid,#tools [style*="grid-template-columns"]{grid-template-columns:repeat(2,1fr)!important}
+    }
+  </style>
 </head>
 <body>
 <nav><b>WV</b><a class="hide" href="#services">Services</a><a class="hide" href="#tools">Tools</a><a class="hide" href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="pill" href="resume.html">Resume</a></nav>
@@ -341,6 +357,7 @@ footer{text-align:center;padding:120px 20px 50px}
   </script>
 </body>
 </html>
+
 
 
 
